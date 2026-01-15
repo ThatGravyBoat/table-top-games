@@ -1,0 +1,80 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {
+
+  $C.@Container {
+    Anchor: (Width: 700 - $C.@FullPaddingValue * 2, Height: 800);
+
+
+    #Title {
+      Group {
+        $C.@Title {
+          @Text = "Tic Tac Toe";
+        }
+      }
+    }
+
+    Group #Content {
+        Group #Board {
+            LayoutMode: Top;
+            Anchor: (Top: @TitleHeight + $C.@FullPaddingValue * 3, Left: 75, Width: 600, Height: 600);
+        }
+
+        Group {
+            Anchor: (Top: @TitleHeight + 600 - $C.@FullPaddingValue);
+
+            Label #Player1Name {
+                Anchor: (Left: $C.@FullPaddingValue);
+                Style: (
+                    HorizontalAlignment: Start,
+                    FontSize: 30,
+                    FontName: "Secondary",
+                    TextColor: #3d5a85
+                );
+                Text: "Player 1";
+            }
+            Label {
+                Anchor: (Left: $C.@FullPaddingValue, Top: 35);
+                Style: (
+                    HorizontalAlignment: Start,
+                    FontSize: 20
+                );
+                Text: "Xs";
+            }
+
+            Label #Player2Name {
+                Anchor: (Right: $C.@FullPaddingValue);
+                Style: (
+                    HorizontalAlignment: End,
+                    FontSize: 30,
+                    FontName: "Secondary",
+                    TextColor: #3d5a85
+                );
+                Text: "Player 2";
+            }
+            Label {
+                Anchor: (Right: $C.@FullPaddingValue, Top: 35);
+                Style: (
+                    HorizontalAlignment: End,
+                    FontSize: 20
+                );
+                Text: "Os";
+            }
+
+            Label #YourTurn {
+                Anchor: (Top: 60);
+                Style: (
+                    HorizontalAlignment: Center,
+                    FontSize: 50,
+                    FontName: "Secondary",
+                    TextColor: #ffffff
+                );
+                MaskTexturePath: "../TextGradient.png";
+                Text: "Your Turn!";
+            }
+        }
+    }
+  }
+}
+
+$C.@BackButton {}

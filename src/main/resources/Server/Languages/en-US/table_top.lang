@@ -1,0 +1,7 @@
+items.Game.interaction = Press [{key}] to play
+
+items.ConnectFour.name = Connect Four
+items.ConnectFour.desc = Place down and play with friends! (2 Players)
+
+items.TicTacToe.name = Tic Tac Toe
+items.TicTacToe.desc = Place down and play with friends! (2 Players)

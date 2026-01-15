@@ -1,0 +1,88 @@
+{
+    "TranslationProperties": {
+        "Name": "table_top.items.TicTacToe.name",
+        "Description": "table_top.items.TicTacToe.desc"
+    },
+    "ItemLevel": 0,
+    "Categories": [
+        "Furniture.Containers"
+    ],
+    "PlayerAnimationsId": "Block",
+    "Set": "",
+    "BlockType": {
+        "State": {
+            "Id": "TableTopTicTacToe"
+        },
+        "Material": "Solid",
+        "DrawType": "Model",
+        "Opacity": "Transparent",
+        "CustomModel": "Blocks/TableTopTicTacToe.blockymodel",
+        "CustomModelTexture": [
+            {
+                "Texture": "Blocks/TableTopTicTacToe.png",
+                "Weight": 1
+            }
+        ],
+        "Gathering": {
+            "Breaking": {
+                "GatherType": "Woods"
+            }
+        },
+        "BlockParticleSetId": "Wood",
+        "Support": {
+            "Down": [
+                {
+                    "FaceType": "Full"
+                }
+            ]
+        },
+        "Interactions": {
+            "Use": "TableTopGame"
+        },
+        "Flags": {
+            "IsUsable": true
+        },
+        "ParticleColor": "#63412c",
+        "BlockSoundSetId": "Wood",
+        "InteractionHint": "table_top.items.Game.interaction",
+        "HitboxType": "TableTopTicTacToe",
+        "InteractionHitboxType": "TableTopTicTacToe"
+    },
+    "ItemSoundSetId": "ISS_Blocks_Wood",
+    "MaxStack": 100,
+    "IconProperties": {
+        "Scale": 1,
+        "Rotation": [
+            22.5,
+            45,
+            22.5
+        ],
+        "Translation": [
+            0,
+            -1
+        ]
+    },
+    "Quality": "Common",
+    "Icon": "Icons/ItemsGenerated/TableTopTicTacToe.png",
+    "Recipe": {
+        "Input": [
+            {
+                "ResourceTypeId": "Wood_Trunk",
+                "Quantity": 2
+            },
+            {
+                "ItemId": "Ingredient_Bar_Iron",
+                "Quantity": 1
+            }
+        ],
+        "BenchRequirement": [
+            {
+                "Type": "Crafting",
+                "Id": "Furniture_Bench",
+                "Categories": [
+                    "Furniture_Misc"
+                ]
+            }
+        ]
+    }
+}

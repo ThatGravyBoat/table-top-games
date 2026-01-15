@@ -1,0 +1,22 @@
+{
+    "Group": "ThatGravyBoat",
+    "Name": "TableTop",
+    "Version": "1.0.0",
+    "Description": "Play small games with friends in-game to pass the time",
+    "Authors": [
+        {
+            "Name": "ThatGravyBoat"
+        }
+    ],
+    "Website": "https://www.curseforge.com/hytale/mods/table-top",
+    "ServerVersion": "*",
+    "Dependencies": {
+        "Hytale:EntityModule": "*",
+        "Hytale:InteractionModule": "*",
+        "Hytale:BlockStateModule": "*"
+    },
+    "OptionalDependencies": {},
+    "DisabledByDefault": false,
+    "Main": "tech.thatgravyboat.tabletop.TableTopPlugin",
+    "IncludesAssetPack": true
+}
