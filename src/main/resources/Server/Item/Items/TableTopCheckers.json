@@ -1,0 +1,88 @@
+{
+  "TranslationProperties": {
+    "Name": "table_top.items.Checkers.name",
+    "Description": "table_top.items.Checkers.desc"
+  },
+  "ItemLevel": 0,
+  "Categories": [
+    "Furniture.Containers"
+  ],
+  "PlayerAnimationsId": "Block",
+  "Set": "",
+  "BlockType": {
+    "State": {
+      "Id": "TableTopCheckers"
+    },
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/TableTopCheckers.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/TableTopCheckers.png",
+        "Weight": 1
+      }
+    ],
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "Interactions": {
+      "Use": "TableTopGame"
+    },
+    "Flags": {
+      "IsUsable": true
+    },
+    "ParticleColor": "#63412c",
+    "BlockSoundSetId": "Wood",
+    "InteractionHint": "table_top.items.Game.interaction",
+    "HitboxType": "TableTopCheckers",
+    "InteractionHitboxType": "TableTopCheckers"
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "MaxStack": 100,
+  "IconProperties": {
+    "Scale": 0.7,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -1
+    ]
+  },
+  "Quality": "Common",
+  "Recipe": {
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Furniture_Bench",
+        "Categories": [
+          "Furniture_Misc"
+        ]
+      }
+    ]
+  },
+  "Icon": "Icons/ItemsGenerated/TableTopCheckers.png"
+}

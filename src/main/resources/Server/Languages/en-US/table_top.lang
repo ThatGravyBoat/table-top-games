@@ -5,3 +5,6 @@ items.ConnectFour.desc = Place down and play with friends! (2 Players)
 
 items.TicTacToe.name = Tic Tac Toe
 items.TicTacToe.desc = Place down and play with friends! (2 Players)
+
+items.Checkers.name = Checkers
+items.Checkers.desc = Place down and play with friends! (2 Players)

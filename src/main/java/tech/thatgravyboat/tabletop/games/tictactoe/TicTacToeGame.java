@@ -2,8 +2,6 @@ package tech.thatgravyboat.tabletop.games.tictactoe;
 
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.meta.BlockState;
 import tech.thatgravyboat.tabletop.games.base.AbstractTwoPlayerGame;
@@ -13,10 +11,6 @@ import java.util.Arrays;
 
 public class TicTacToeGame extends AbstractTwoPlayerGame<TicTacToePage> {
 
-    private static final byte EMPTY = 0;
-    private static final byte PLAYER_1 = 1;
-    private static final byte PLAYER_2 = 2;
-
     private final byte[][] board = new byte[3][3];
     private byte turn = PLAYER_1;
 
@@ -24,21 +18,8 @@ public class TicTacToeGame extends AbstractTwoPlayerGame<TicTacToePage> {
     }
 
     @Override
-    public boolean addPlayer(Player player, PlayerRef playerRef) {
-        if (this.player1 != null && this.player2 != null) return false;
-        if (this.player1 == null) {
-            this.player1 = player;
-            this.playerRef1 = playerRef;
-        } else {
-            this.player2 = player;
-            this.playerRef2 = playerRef;
-            this.player1Page = new TicTacToePage(this.playerRef1, this, PLAYER_1);
-            this.player2Page = new TicTacToePage(this.playerRef2, this, PLAYER_2);
-
-            this.player1.getPageManager().openCustomPage(this.playerRef1.getReference(), this.playerRef1.getReference().getStore(), this.player1Page);
-            this.player2.getPageManager().openCustomPage(this.playerRef2.getReference(), this.playerRef2.getReference().getStore(), this.player2Page);
-        }
-        return true;
+    protected TicTacToePage createPage(PlayerRef playerRef, byte playerNumber) {
+        return new TicTacToePage(playerRef, this, playerNumber);
     }
 
     @Override
@@ -82,15 +63,13 @@ public class TicTacToeGame extends AbstractTwoPlayerGame<TicTacToePage> {
         this.board[y][x] = this.turn;
 
         if (this.isWinningState()) {
-            this.end(Message.raw("Game Over!"), Message.raw("Player %s wins!".formatted(this.turn == PLAYER_1 ? "1" : "2")));
+            this.end(this.turn);
         } else if (this.isTieState()) {
-            this.end(Message.raw("Game Over!"), Message.raw("It's a tie!"));
+            this.end(EMPTY);
         }else {
             this.turn = this.turn == PLAYER_1 ? PLAYER_2 : PLAYER_1;
-
-            this.player1Page.rebuild();
-            this.player2Page.rebuild();
         }
+        this.rebuild();
     }
 
     public byte[][] board() {

@@ -46,11 +46,11 @@ public class TicTacToePage extends Game.Page {
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events, @Nonnull Store<EntityStore> store) {
         var board = this.game.board();
-        var isTurn = this.game.turn() == this.self;
+        var isTurn = this.game.turn() == this.self && !this.game.isEnded();
 
         ui.append("TableTop/TicTacToe.ui");
         ui.clear("#Board");
-        ui.set("#YourTurn.Visible", isTurn);
+        ui.set("#YourTurn.Text", isTurn ? "Your Turn!" : this.game.isEnded() ? "Game Over!" : "");
         ui.set("#Player1Name.Text", this.game.player1() == null ? "Waiting for Player..." : this.game.player1().getUsername());
         ui.set("#Player2Name.Text", this.game.player2() == null ? "Waiting for Player..." : this.game.player2().getUsername());
 
@@ -61,11 +61,13 @@ public class TicTacToePage extends Game.Page {
                 var value = board[row][col];
                 if (value == 0) {
                     ui.appendInline("#Board[%d]".formatted(row), BUTTON.formatted(""));
-                    events.addEventBinding(
-                            CustomUIEventBindingType.Activating,
-                            "#Board[%d][%d]".formatted(row, col),
-                            EventData.of("pos", "%d/%d".formatted(row, col))
-                    );
+                    if (isTurn) {
+                        events.addEventBinding(
+                                CustomUIEventBindingType.Activating,
+                                "#Board[%d][%d]".formatted(row, col),
+                                EventData.of("pos", "%d/%d".formatted(row, col))
+                        );
+                    }
                 } else {
                     var base = switch (value) {
                         case 1 -> "X";
@@ -85,7 +87,6 @@ public class TicTacToePage extends Game.Page {
             var pos = data.get("pos").getAsString().split("/");
             var row = Byte.parseByte(pos[0]);
             var column = Byte.parseByte(pos[1]);
-//            if (this.game.turn() != this.self) return;
 
             this.game.makeMove(column, row);
         } catch (Exception e) {

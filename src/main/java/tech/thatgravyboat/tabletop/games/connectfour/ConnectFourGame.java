@@ -2,20 +2,16 @@ package tech.thatgravyboat.tabletop.games.connectfour;
 
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.math.vector.Vector2i;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.meta.BlockState;
 import tech.thatgravyboat.tabletop.games.base.AbstractTwoPlayerGame;
 import tech.thatgravyboat.tabletop.games.base.GameBlockState;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class ConnectFourGame extends AbstractTwoPlayerGame<ConnectFourPage> {
-
-    private static final byte EMPTY = 0;
-    private static final byte PLAYER_1 = 1;
-    private static final byte PLAYER_2 = 2;
 
     private final byte[][] board = new byte[6][7];
     private byte turn = PLAYER_1;
@@ -24,21 +20,8 @@ public class ConnectFourGame extends AbstractTwoPlayerGame<ConnectFourPage> {
     }
 
     @Override
-    public boolean addPlayer(Player player, PlayerRef playerRef) {
-        if (this.player1 != null && this.player2 != null) return false;
-        if (this.player1 == null) {
-            this.player1 = player;
-            this.playerRef1 = playerRef;
-        } else {
-            this.player2 = player;
-            this.playerRef2 = playerRef;
-            this.player1Page = new ConnectFourPage(this.playerRef1, this, PLAYER_1);
-            this.player2Page = new ConnectFourPage(this.playerRef2, this, PLAYER_2);
-
-            this.player1.getPageManager().openCustomPage(this.playerRef1.getReference(), this.playerRef1.getReference().getStore(), this.player1Page);
-            this.player2.getPageManager().openCustomPage(this.playerRef2.getReference(), this.playerRef2.getReference().getStore(), this.player2Page);
-        }
-        return true;
+    protected ConnectFourPage createPage(PlayerRef playerRef, byte playerNumber) {
+        return new ConnectFourPage(playerRef, this, playerNumber);
     }
 
     @Override
@@ -51,7 +34,7 @@ public class ConnectFourGame extends AbstractTwoPlayerGame<ConnectFourPage> {
         }
     }
 
-    private boolean isWinningState() {
+    private List<Vector2i> getWinningSpaces() {
         for (int y = 0; y < this.board.length; y++) {
             for (int x = 0; x < this.board[y].length; x++) {
                 byte player = this.board[y][x];
@@ -64,7 +47,12 @@ public class ConnectFourGame extends AbstractTwoPlayerGame<ConnectFourPage> {
                     this.board[y][x + 2] == player &&
                     this.board[y][x + 3] == player
                 ) {
-                    return true;
+                    return List.of(
+                        new Vector2i(x, y),
+                        new Vector2i(x + 1, y),
+                        new Vector2i(x + 2, y),
+                        new Vector2i(x + 3, y)
+                    );
                 }
 
                 if (
@@ -74,7 +62,12 @@ public class ConnectFourGame extends AbstractTwoPlayerGame<ConnectFourPage> {
                     this.board[y + 2][x] == player &&
                     this.board[y + 3][x] == player
                 ) {
-                    return true;
+                    return List.of(
+                        new Vector2i(x, y),
+                        new Vector2i(x, y + 1),
+                        new Vector2i(x, y + 2),
+                        new Vector2i(x, y + 3)
+                    );
                 }
 
                 if (
@@ -85,7 +78,12 @@ public class ConnectFourGame extends AbstractTwoPlayerGame<ConnectFourPage> {
                     this.board[y + 2][x + 2] == player &&
                     this.board[y + 3][x + 3] == player
                 ) {
-                    return true;
+                    return List.of(
+                        new Vector2i(x, y),
+                        new Vector2i(x + 1, y + 1),
+                        new Vector2i(x + 2, y + 2),
+                        new Vector2i(x + 3, y + 3)
+                    );
                 }
 
                 if (
@@ -96,12 +94,17 @@ public class ConnectFourGame extends AbstractTwoPlayerGame<ConnectFourPage> {
                     this.board[y + 2][x - 2] == player &&
                     this.board[y + 3][x - 3] == player
                 ) {
-                    return true;
+                    return List.of(
+                        new Vector2i(x, y),
+                        new Vector2i(x - 1, y + 1),
+                        new Vector2i(x - 2, y + 2),
+                        new Vector2i(x - 3, y + 3)
+                    );
                 }
             }
         }
 
-        return false;
+        return List.of();
     }
 
     public void makeMove(byte column) {
@@ -112,14 +115,14 @@ public class ConnectFourGame extends AbstractTwoPlayerGame<ConnectFourPage> {
             }
         }
 
-        if (this.isWinningState()) {
-            this.end(Message.raw("Game Over!"), Message.raw("Player %s wins!".formatted(this.turn == PLAYER_1 ? "1" : "2")));
+        var spaces = this.getWinningSpaces();
+
+        if (!spaces.isEmpty()) {
+            this.end(this.turn);
         } else {
             this.turn = this.turn == PLAYER_1 ? PLAYER_2 : PLAYER_1;
-
-            this.player1Page.rebuild();
-            this.player2Page.rebuild();
         }
+        this.rebuild();
     }
 
     public byte[][] board() {

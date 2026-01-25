@@ -42,13 +42,13 @@ public class ConnectFourPage extends Game.Page {
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events, @Nonnull Store<EntityStore> store) {
         var board = this.game.board();
-        var isTurn = this.game.turn() == this.self;
+        var isTurn = this.game.turn() == this.self && !this.game.isEnded();
 
         ui.append("TableTop/ConnectFour.ui");
         ui.clear("#Content");
-        ui.set("#YourTurn.Visible", isTurn);
-        ui.set("#Player1Name.Text", this.game.player1() == null ? "Waiting for Player..." : this.game.player1().getUsername());
-        ui.set("#Player2Name.Text", this.game.player2() == null ? "Waiting for Player..." : this.game.player2().getUsername());
+        ui.set("#YourTurn.Text", isTurn ? "Your Turn!" : this.game.isEnded() ? "Game Over!" : "");
+        ui.set("#Player1Name.Text", this.game.getPlayer1Name());
+        ui.set("#Player2Name.Text", this.game.getPlayer2Name());
 
         for (int row = 0; row < board.length; row++) {
             ui.appendInline("#Content", "Group { LayoutMode: Left; Anchor: (Top: 0); }");
@@ -57,11 +57,13 @@ public class ConnectFourPage extends Game.Page {
                 var value = board[row][col];
                 if (value == 0) {
                     ui.appendInline("#Content[%d]".formatted(row), BUTTON.formatted("Empty", "EmptyHovered"));
-                    events.addEventBinding(
-                            CustomUIEventBindingType.Activating,
-                            "#Content[%d][%d]".formatted(row, col),
-                            EventData.of("column", String.valueOf(col))
-                    );
+                    if (isTurn) {
+                        events.addEventBinding(
+                                CustomUIEventBindingType.Activating,
+                                "#Content[%d][%d]".formatted(row, col),
+                                EventData.of("column", String.valueOf(col))
+                        );
+                    }
                 } else {
                     var base = switch (value) {
                         case 1 -> "Red";
@@ -79,7 +81,6 @@ public class ConnectFourPage extends Game.Page {
         try {
             var data = ((JsonObject) JsonParser.parseString(rawData));
             var column = Byte.parseByte(data.get("column").getAsString());
-            if (this.game.turn() != this.self) return;
 
             this.game.makeMove(column);
         } catch (Exception e) {

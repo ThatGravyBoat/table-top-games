@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.EventTitleUtil;
-import tech.thatgravyboat.tabletop.games.WaitingPage;
+import tech.thatgravyboat.tabletop.games.WaitingTwoPlayerPage;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -32,7 +32,7 @@ public class GameBlockInteraction extends SimpleBlockInteraction {
         var pref = ref.getStore().getComponent(ref, PlayerRef.getComponentType());
         if (state != null && player != null && pref != null && game != null && game.addPlayer(player, pref)) {
             if (!game.isStarted()) {
-                player.getPageManager().openCustomPage(ref, ref.getStore(), new WaitingPage(pref, game));
+                player.getPageManager().openCustomPage(ref, ref.getStore(), new WaitingTwoPlayerPage(pref, game));
             }
         } else if (pref != null) {
             EventTitleUtil.showEventTitleToPlayer(

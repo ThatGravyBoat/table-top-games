@@ -12,18 +12,18 @@ import tech.thatgravyboat.tabletop.games.base.Game;
 
 import javax.annotation.Nonnull;
 
-public class WaitingPage extends CustomUIPage {
+public class WaitingTwoPlayerPage extends CustomUIPage {
 
     private final Game game;
 
-    public WaitingPage(@Nonnull PlayerRef playerRef, Game game) {
+    public WaitingTwoPlayerPage(@Nonnull PlayerRef playerRef, Game game) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction);
         this.game = game;
     }
 
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events, @Nonnull Store<EntityStore> store) {
-        ui.append("TableTop/Waiting.ui");
+        ui.append("TableTop/Waiting/TwoPlayer.ui");
         ui.set("#Player1Name.Text", ref.getStore().getComponent(ref, PlayerRef.getComponentType()).getUsername());
         ui.set("#Player2Name.Text", "Waiting for Player...");
     }
